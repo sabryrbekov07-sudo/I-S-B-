@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Админ-панель автосалона</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <h1>
+                    <i class="fas fa-car"></i>
+                    Админ-панель автосалона
+                </h1>
+                <div class="car-count">
+                    <span id="total-cars">0</span> автомобилей
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="app-container">
+            <!-- Левая часть - форма добавления автомобиля -->
+            <section class="form-section">
+                <h2>
+                    <i class="fas fa-plus-circle"></i>
+                    Добавить новый автомобиль
+                </h2>
+                
+                <form id="car-form">
+                    <div class="form-group">
+                        <label for="brand">
+                            <i class="fas fa-trademark"></i>
+                            Марка автомобиля
+                        </label>
+                        <input type="text" id="brand" placeholder="Например: Toyota, BMW, Audi" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="model">
+                            <i class="fas fa-car-side"></i>
+                            Модель
+                        </label>
+                        <input type="text" id="model" placeholder="Например: Camry, X5, A4" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="year">
+                            <i class="fas fa-calendar-alt"></i>
+                            Год выпуска
+                        </label>
+                        <input type="number" id="year" min="1990" max="2024" value="2020" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="price">
+                            <i class="fas fa-tag"></i>
+                            Цена (руб.)
+                        </label>
+                        <input type="number" id="price" placeholder="Например: 1500000" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="color">
+                            <i class="fas fa-palette"></i>
+                            Цвет
+                        </label>
+                        <input type="text" id="color" placeholder="Например: Черный, Белый, Серебристый" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="engine">
+                            <i class="fas fa-cogs"></i>
+                            Двигатель
+                        </label>
+                        <select id="engine" required>
+                            <option value="Бензин">Бензин</option>
+                            <option value="Дизель">Дизель</option>
+                            <option value="Гибрид">Гибрид</option>
+                            <option value="Электрический">Электрический</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="power">
+                            <i class="fas fa-bolt"></i>
+                            Мощность (л.с.)
+                        </label>
+                        <input type="number" id="power" placeholder="Например: 150" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="mileage">
+                            <i class="fas fa-tachometer-alt"></i>
+                            Пробег (км)
+                        </label>
+                        <input type="number" id="mileage" placeholder="Например: 50000" required>
+                    </div>
+                    
+                    <!-- Добавлен блок для загрузки фотографий -->
+                    <div class="form-group">
+                        <label for="car-photos">
+                            <i class="fas fa-camera"></i>
+                            Фотографии автомобиля
+                        </label>
+                        <div class="photo-upload-area" id="photo-upload-area">
+                            <div class="upload-instructions">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                                <p>Перетащите сюда фотографии или нажмите для выбора</p>
+                                <p class="upload-hint">Можно загрузить до 5 фотографий (JPG, PNG, до 2MB каждая)</p>
+                            </div>
+                            <input type="file" id="car-photos" accept="image/*" multiple style="display: none;">
+                        </div>
+                        <div class="photo-preview" id="photo-preview"></div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="description">
+                            <i class="fas fa-file-alt"></i>
+                            Описание
+                        </label>
+                        <textarea id="description" rows="4" placeholder="Дополнительная информация о автомобиле"></textarea>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save"></i>
+                            Добавить автомобиль
+                        </button>
+                        <button type="button" id="clear-photos" class="btn btn-secondary">
+                            <i class="fas fa-times"></i>
+                            Очистить фото
+                        </button>
+                        <button type="reset" class="btn btn-secondary">
+                            <i class="fas fa-redo"></i>
+                            Очистить форму
+                        </button>
+                    </div>
+                </form>
+            </section>
+            
+            <!-- Правая часть - список автомобилей -->
+            <section class="cars-section">
+                <div class="section-header">
+                    <h2>
+                        <i class="fas fa-list"></i>
+                        Список автомобилей
+                    </h2>
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="search-input" placeholder="Поиск по марке или модели...">
+                    </div>
+                </div>
+                
+                <div class="cars-container">
+                    <div id="no-cars-message" class="no-cars">
+                        <i class="fas fa-car"></i>
+                        <p>Нет добавленных автомобилей. Добавьте первый автомобиль!</p>
+                    </div>
+                    
+                    <div id="cars-list" class="cars-list">
+                        <!-- Сюда будут добавляться автомобили через JavaScript -->
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Модальное окно подтверждения удаления -->
+    <div id="delete-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Подтверждение удаления</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p>Вы уверены, что хотите удалить этот автомобиль?</p>
+                <p class="car-info" id="car-to-delete"></p>
+            </div>
+            <div class="modal-footer">
+                <button id="confirm-delete" class="btn btn-danger">Да, удалить</button>
+                <button id="cancel-delete" class="btn btn-secondary">Отмена</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно просмотра фотографий -->
+    <div id="photo-modal" class="modal">
+        <div class="modal-content photo-modal">
+            <div class="modal-header">
+                <h3 id="photo-modal-title"></h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="photo-viewer">
+                    <button id="prev-photo" class="photo-nav-btn">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <div class="photo-container">
+                        <img id="current-photo" src="" alt="Фотография автомобиля">
+                    </div>
+                    <button id="next-photo" class="photo-nav-btn">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+                <div class="photo-counter">
+                    <span id="current-photo-index">1</span> / <span id="total-photos">0</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
